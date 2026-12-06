@@ -1,0 +1,4 @@
+{% extends "base.html" %}
+{% block title %}Confirm deletion{% endblock %}
+{% block content %}<section class="card editor notice"><h1>Confirm deletion</h1><p>Permanently remove <strong>{{ item }}</strong> and its draft content?</p>
+<form class="toolbar" method="post">{% csrf_token %}<button class="danger">Delete</button><a href="{% url 'assessments:builder' quiz.pk %}">Cancel</a></form></section>{% endblock %}

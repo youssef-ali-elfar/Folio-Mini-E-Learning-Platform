@@ -1,0 +1,30 @@
+{% extends "base.html" %}
+{% block title %}{{ current.title }} · {{ course.title }}{% endblock %}
+{% block content %}
+<a class="back" href="{% url 'learning:dashboard' %}">Back to your courses</a>
+<header class="page-head"><div><p class="section-label">{{ course.get_category_display }}</p><h1>{{ course.title }}</h1></div></header>
+<div class="reader-layout">
+    <aside class="card reader-syllabus">
+        <h2>Syllabus</h2>
+        {% include "learning/progress.html" %}
+        <div class="reader-desktop">{% include "components/syllabus.html" %}</div>
+        <details class="syllabus-mobile"><summary>Show lesson navigation</summary>{% include "components/syllabus.html" %}</details>
+    </aside>
+    <article class="card lesson-text" id="current-lesson" tabindex="-1">
+        <h2>{{ current.title }}</h2>
+        <div class="prose">{{ current.body|linebreaks }}</div>
+        {% if current.video_url %}<p><a class="secondary" href="{{ current.video_url }}" rel="noreferrer">Watch lesson video {% include "components/icon.html" with name="arrow" %}</a></p>{% endif %}
+        <div class="completion-action">
+            {% if done %}<span class="status published">Lesson completed</span>
+            {% else %}<form method="post" action="{% url 'learning:complete' course.pk current.pk %}">{% csrf_token %}
+                <button type="submit" class="primary">Mark as completed</button>
+            </form>{% endif %}
+        </div>
+        <nav class="lesson-steps" aria-label="Lesson navigation">
+            {% if previous %}<a href="{% url 'learning:lesson' course.pk previous.pk %}">Previous lesson</a>{% endif %}
+            {% if next_lesson %}<a href="{% url 'learning:lesson' course.pk next_lesson.pk %}">Next lesson</a>{% endif %}
+            {% if percent == 100 %}<a href="{% url 'learning:resume' course.pk %}">Course review</a>{% endif %}
+        </nav>
+    </article>
+</div>
+{% endblock %}

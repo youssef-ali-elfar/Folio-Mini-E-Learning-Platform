@@ -1,0 +1,8 @@
+{% extends "base.html" %}
+{% block title %}Attempt history · {{ quiz.title }}{% endblock %}
+{% block content %}<a class="back" href="{% url 'accounts:dashboard' %}">Back to dashboard</a>
+<header class="page-head"><div><p class="section-label">{{ entry.student.username }} · Attempt history</p><h1>{{ quiz.title }}</h1></div>
+{% if user.pk == entry.student_id and entry.course.status == "published" %}<a class="primary" href="{% url 'assessments:take' quiz.pk %}">{% if page.paginator.count %}Retake quiz{% else %}Take quiz{% endif %}</a>{% endif %}</header>
+<section class="card"><h2>{{ page.paginator.count }} attempt{{ page.paginator.count|pluralize }}</h2>
+<ol class="review-list">{% for item in page %}<li><a href="{% url 'assessments:result' item.pk %}">{{ item.correct_count }}/{{ item.question_count }} · {{ item.percent }}%</a> · {{ item.submitted_at|date:"j M Y, H:i T" }}</li>{% empty %}<li>Not attempted</li>{% endfor %}</ol>
+{% include "assessments/pagination.html" %}</section>{% endblock %}

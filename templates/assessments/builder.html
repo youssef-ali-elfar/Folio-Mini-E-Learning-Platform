@@ -1,0 +1,19 @@
+{% extends "base.html" %}
+{% block title %}{{ quiz.title }} · Quiz management{% endblock %}
+{% block content %}
+<a class="back" href="{% url 'assessments:manage' quiz.course_id %}">Back to quizzes</a>
+<header class="page-head"><div><p class="section-label">{{ quiz.course.title }} · {% if preview %}Instructor preview{% else %}Quiz builder{% endif %}</p><h1>{{ quiz.title }}</h1></div>{% include "assessments/status.html" %}</header>
+<div class="workspace-grid"><section class="card">
+{% if quiz.instructions %}<div class="prose">{{ quiz.instructions|linebreaks }}</div>{% endif %}
+{% for q in questions %}<section class="quiz-question"><h2>{{ forloop.counter }}. {{ q.prompt }}</h2>
+<ol>{% for c in q.choices.all %}<li>{{ c.text }} {% if c.is_correct %}<strong class="key-label">Correct answer</strong>{% endif %}</li>{% endfor %}</ol>
+{% if not preview and not quiz.released_at %}<div class="toolbar"><a href="{% url 'assessments:question_edit' quiz.pk q.pk %}">Edit question or position</a><a href="{% url 'assessments:question_delete' quiz.pk q.pk %}">Remove question</a></div>{% endif %}</section>
+{% empty %}<p class="empty-state">Add a question and its answer choices to start this quiz.</p>{% endfor %}</section>
+<aside class="card settings-panel"><h2>Quiz actions</h2>
+{% if preview %}<a href="{% url 'assessments:builder' quiz.pk %}">Back to builder</a>
+{% else %}<a href="{% url 'assessments:preview' quiz.pk %}">Preview quiz</a>
+{% if not quiz.released_at %}<a class="primary" href="{% url 'assessments:question_create' quiz.pk %}">Add question</a>
+<a href="{% url 'assessments:edit' quiz.pk %}">Edit title and instructions</a>
+<form method="post" action="{% url 'assessments:release' quiz.pk %}">{% csrf_token %}<p>Releasing this quiz permanently fixes its questions, choices and answer key.</p><button class="nav-button">Release quiz</button></form>
+<a href="{% url 'assessments:delete' quiz.pk %}">Delete draft quiz</a>{% endif %}{% endif %}
+<a href="{% url 'assessments:gradebook' quiz.pk %}">Open gradebook</a></aside></div>{% endblock %}

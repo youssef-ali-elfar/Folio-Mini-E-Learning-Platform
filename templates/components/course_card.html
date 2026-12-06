@@ -1,0 +1,7 @@
+<article class="course-card catalog-item subject-{{ course.category }}">
+    {% include "components/course_cover.html" %}
+    <div class="course-info"><p class="subject">{{ course.get_category_display }}</p>
+    <h{{ level|default:2 }}><a href="{% url 'catalog:detail' course.pk %}">{{ course.title }}</a></h{{ level|default:2 }}>
+    <p class="excerpt">{{ course.summary|truncatewords:24 }}</p>
+    <div class="course-meta"><span>{% include "components/icon.html" with name="user" %} {{ course.instructor.username }}</span><span>{% include "components/icon.html" with name="book" %} {{ course.lesson_count }} lesson{{ course.lesson_count|pluralize }}</span></div></div>
+</article>

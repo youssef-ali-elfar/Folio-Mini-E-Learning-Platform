@@ -1,0 +1,3 @@
+<header class="masthead"><div class="shell bar">{% include "components/brand.html" %}
+<nav aria-label="Main navigation"><a href="{% url 'catalog:index' %}"{% if request.resolver_match.namespace == 'catalog' %} aria-current="page"{% endif %}>Course catalog</a><a class="how-link" href="{% url 'home' %}#how">How it works</a></nav>
+<div class="session-nav"><a href="{% url 'accounts:login' %}">Log in</a><a class="primary" href="{% url 'accounts:register' %}">Create account {% include "components/icon.html" with name="arrow" %}</a></div></div></header>

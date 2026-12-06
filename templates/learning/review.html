@@ -1,0 +1,12 @@
+{% extends "base.html" %}
+{% block title %}Course review · {{ course.title }}{% endblock %}
+{% block content %}
+<a class="back" href="{% url 'learning:dashboard' %}">Back to your courses</a>
+<header class="catalog-cover"><div><p class="cover-label">Course review</p><h1>{{ course.title }}</h1></div></header>
+<section class="card"><h2>{% if lessons %}All lessons completed{% else %}No lessons available{% endif %}</h2>
+{% if lessons %}
+    {% include "learning/progress.html" with completed=lessons|length total=lessons|length percent=100 only %}
+    <ol class="syllabus">{% for item in lessons %}<li><a href="{% url 'learning:lesson' course.pk item.pk %}">{{ item.title }}</a></li>{% endfor %}</ol>
+{% else %}<p>Check back when your instructor adds a lesson.</p>{% endif %}
+</section>
+{% endblock %}

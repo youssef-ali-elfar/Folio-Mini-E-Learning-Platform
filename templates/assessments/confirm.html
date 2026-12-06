@@ -1,0 +1,8 @@
+{% extends "base.html" %}
+{% block title %}Confirm quiz submission{% endblock %}
+{% block content %}<section class="card editor"><p class="section-label">{{ quiz.title }}</p><h1>Review your answers</h1>
+<p class="confirm-note">{{ review|length }} of {{ review|length }} answered. Submitting saves and grades this attempt.</p>
+<form method="post">{% csrf_token %}<input type="hidden" name="token" value="{{ token }}">
+<ol class="review-list">{% for question, choice in review %}<li><strong>{{ question.prompt }}</strong><p>{{ choice.text }}</p>
+<input type="hidden" name="q_{{ question.pk }}" value="{{ choice.pk }}"></li>{% endfor %}</ol>
+<div class="toolbar"><button class="primary" name="action" value="submit">Confirm and submit quiz</button><button class="nav-button" name="action" value="edit">Change answers</button></div></form></section>{% endblock %}

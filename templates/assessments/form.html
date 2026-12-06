@@ -1,0 +1,6 @@
+{% extends "base.html" %}
+{% block title %}{{ heading }}{% endblock %}
+{% block content %}<div class="editor">
+{% if quiz.pk %}<a class="back" href="{% url 'assessments:builder' quiz.pk %}">Back to quiz</a>{% else %}<a class="back" href="{% url 'assessments:manage' quiz.course_id %}">Back to quizzes</a>{% endif %}
+<header class="page-head"><div><p class="section-label">{{ quiz.course.title }}</p><h1>{{ heading }}</h1></div></header>
+<section class="card"><form method="post" class="fields">{% csrf_token %}{{ form.as_div }}<button class="primary">Save changes</button></form></section></div>{% endblock %}

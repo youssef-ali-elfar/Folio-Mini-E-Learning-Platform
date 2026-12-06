@@ -1,0 +1,18 @@
+{% extends "base.html" %}{% block title %}Student dashboard{% endblock %}{% block content %}
+<header class="page-head"><div><p class="section-label">Student dashboard</p><h1>Welcome, {{ user.username }}</h1></div><a class="primary" href="{% url 'catalog:index' %}">Browse courses {% include "components/icon.html" with name="arrow" %}</a></header>
+<dl class="learning-stats">{% include "components/metric.html" with icon="library" label="Enrolled courses" value=total %}{% include "components/metric.html" with icon="book" label="In progress" value=in_progress %}{% include "components/metric.html" with icon="check" label="Completed courses" value=finished %}</dl>
+<div class="section-head" id="my-courses"><h2>Your courses</h2></div><div class="course-grid">
+{% for entry in enrollments %}<article class="course-card student-course">{% include "components/course_cover.html" with course=entry.course %}
+<div class="course-info"><div class="card-top"><p class="subject">{{ entry.course.get_category_display }}</p>
+{% if entry.course.status == "draft" %}<span class="status draft">Unavailable</span>{% elif entry.percent == 100 %}<span class="status published">Completed</span>{% else %}<span class="status published">Available</span>{% endif %}</div>
+<h3>{{ entry.course.title }}</h3>{% include "learning/progress.html" with completed=entry.completed_count total=entry.total_count percent=entry.percent only %}
+{% if entry.course.status == "published" %}<a class="secondary" href="{% url 'learning:resume' entry.course_id %}">{% if entry.percent == 100 %}Review course{% else %}Continue learning{% endif %} {% include "components/icon.html" with name="arrow" %}</a>{% else %}<p class="excerpt">Your progress is saved while this course is withdrawn.</p>{% endif %}</div></article>
+{% empty %}<section class="empty-state full-width"><h3>No enrollments yet</h3><p>Browse the catalog to start a free course.</p></section>{% endfor %}</div>
+<section id="my-quizzes" class="dashboard-section"><div class="section-head"><h2>Quizzes &amp; results</h2></div>
+{% if not has_quizzes %}<p class="empty-state">Released quizzes from your courses and your previous results will appear here.</p>{% endif %}
+{% for entry in enrollments %}{% if entry.quiz_reports %}<section class="card quiz-group"><h3>{{ entry.course.title }}</h3>
+{% for quiz in entry.quiz_reports %}<div class="quiz-row"><div><strong>{{ quiz.title }}</strong>
+{% if quiz.times %}<p>Best {{ quiz.best }}/{{ quiz.denominator }} ({{ quiz.best_percent }}%) · {{ quiz.times }} attempt{{ quiz.times|pluralize }}</p>{% else %}<p>Not attempted</p>{% endif %}</div>
+<div class="toolbar">{% if quiz.times %}<a href="{% url 'assessments:history' quiz.pk entry.pk %}">Attempt history</a>{% endif %}
+{% if entry.course.status == "published" %}<a class="secondary" href="{% url 'assessments:take' quiz.pk %}">{% if quiz.times %}Retake quiz{% else %}Take quiz{% endif %}</a>{% endif %}</div></div>{% endfor %}</section>{% endif %}{% endfor %}
+</section>{% include "components/account.html" %}{% endblock %}

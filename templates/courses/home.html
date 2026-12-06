@@ -1,0 +1,13 @@
+{% extends "base.html" %}{% load static %}
+{% block title %}Learn with Folio{% endblock %}
+{% block content %}
+<section class="landing-hero"><div class="hero-copy"><h1>What will you<br><em>learn next?</em></h1>
+<p>Explore free courses, work through lessons at your own pace, and test what you’ve learned.</p>
+<div class="hero-actions"><a class="primary" href="{% url 'catalog:index' %}">Browse courses {% include "components/icon.html" with name="arrow" %}</a><a class="secondary" href="{% url 'accounts:register' %}">Create an account</a></div></div>
+<img class="study-art" src="{% static 'art/study.svg' %}" width="480" height="330" alt=""></section>
+<section class="home-section"><div class="section-head"><h2>From the course library</h2><a href="{% url 'catalog:index' %}">View all courses {% include "components/icon.html" with name="arrow" %}</a></div>
+<div class="course-grid">{% for course in courses %}{% include "components/course_card.html" with level=3 %}{% empty %}<p class="empty-state full-width">The library is ready for its first published course.</p>{% endfor %}</div></section>
+<section class="role-panels"><article><span class="feature-icon">{% include "components/icon.html" with name="book" %}</span><h2>For students</h2><p>Build your course library, pick up at your next lesson and keep your quiz results in one place.</p><a href="{% url 'accounts:register' %}?role=student">Join as a student {% include "components/icon.html" with name="arrow" %}</a></article>
+<article><span class="feature-icon">{% include "components/icon.html" with name="pen" %}</span><h2>For instructors</h2><p>Publish a syllabus, write quizzes and follow each student’s progress from your teaching workspace.</p><a href="{% url 'accounts:register' %}?role=instructor">Join as an instructor {% include "components/icon.html" with name="arrow" %}</a></article></section>
+<section id="how" class="home-section"><h2>How it works</h2><ol class="steps"><li><strong>Find your course</strong><p>Browse by subject and read the syllabus.</p></li><li><strong>Enroll for free</strong><p>Create a student account and open your first lesson.</p></li><li><strong>Check your understanding</strong><p>Complete lessons and try the course quizzes.</p></li></ol></section>
+{% endblock %}

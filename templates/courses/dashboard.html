@@ -1,0 +1,20 @@
+{% extends "base.html" %}
+{% block title %}Instructor dashboard{% endblock %}
+{% block content %}
+<header class="page-head"><div><p class="section-label">Instructor dashboard</p><h1>Welcome, {{ user.username }}</h1></div>
+<a class="primary" href="{% url 'courses:create' %}">{% include "components/icon.html" with name="plus" %} Create course</a></header>
+<dl class="learning-stats teaching-stats">
+{% include "components/metric.html" with icon="library" label="Owned courses" value=courses|length %}
+{% include "components/metric.html" with icon="check" label="Published" value=published %}
+{% include "components/metric.html" with icon="edit" label="Drafts" value=drafts %}
+{% include "components/metric.html" with icon="user" label="Enrollments" value=enrollment_count %}
+</dl>
+<div class="section-head" id="my-courses"><h2>Courses you teach</h2><a href="{% url 'courses:gradebooks' %}">Gradebooks {% include "components/icon.html" with name="arrow" %}</a></div>
+<div class="teaching-list">{% for course in courses %}
+<article class="teaching-row"><div class="teaching-cover">{% include "components/course_cover.html" %}</div><div class="teaching-info">
+<div class="card-top"><p class="subject">{{ course.get_category_display }}</p><span class="status {{ course.status }}">{{ course.get_status_display }}</span></div>
+<h3><a href="{% url 'courses:lessons' course.pk %}">{{ course.title }}</a></h3>
+<p class="excerpt">{{ course.lesson_count }} lesson{{ course.lesson_count|pluralize }} · {{ course.student_count }} student{{ course.student_count|pluralize }}</p>
+<div class="course-actions"><a href="{% url 'courses:lessons' course.pk %}">Manage lessons</a><a href="{% url 'assessments:manage' course.pk %}">Manage quizzes ({{ course.quiz_count }})</a><a href="{% url 'courses:roster' course.pk %}">View students</a><a href="{% url 'courses:edit' course.pk %}">Edit course</a><a href="{% url 'courses:preview' course.pk %}">Preview</a></div>
+</div></article>{% empty %}<p class="empty-state">Create your first course to start building a syllabus.</p>{% endfor %}</div>
+{% include "components/account.html" %}{% endblock %}

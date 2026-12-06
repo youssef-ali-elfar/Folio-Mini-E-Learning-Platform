@@ -1,0 +1,19 @@
+{% extends "base.html" %}
+{% block title %}{{ course.title }}{% endblock %}
+{% block content %}
+<a class="back" href="{% url 'catalog:index' %}">Back to catalog</a>
+<header class="catalog-cover"><div><p class="cover-label">{{ course.get_category_display }}</p>
+    <h1>{{ course.title }}</h1><p>Taught by {{ course.instructor.username }}</p></div>
+    {% if not user.is_authenticated %}
+        <a class="cover-action" href="{% url 'accounts:login' %}?next={{ request.path|urlencode }}">Log in to enroll</a>
+    {% elif user.role == "student" %}
+        {% if enrolled %}<a class="cover-action" href="{% url 'learning:resume' course.pk %}">Continue learning</a>
+        {% else %}<form method="post" action="{% url 'learning:enroll' course.pk %}">{% csrf_token %}
+            <button class="cover-action" type="submit">Enroll now</button></form>{% endif %}
+    {% endif %}
+</header>
+<div class="workspace-grid">
+    <section class="card"><h2>About this course</h2><div class="prose">{{ course.summary|linebreaks }}</div></section>
+    <section class="card syllabus-card">{% include "components/course_cover.html" %}<h2>Syllabus</h2><ol class="syllabus">{% for title in titles %}<li>{{ title }}</li>{% endfor %}</ol></section>
+</div>
+{% endblock %}

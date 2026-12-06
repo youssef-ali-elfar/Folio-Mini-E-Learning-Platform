@@ -1,0 +1,13 @@
+{% extends "base.html" %}
+{% block title %}Quiz result · {{ attempt.quiz.title }}{% endblock %}
+{% block content %}<div class="editor"><a class="back" href="{% url 'assessments:history' attempt.quiz_id attempt.enrollment_id %}">Attempt history</a>
+<header class="catalog-cover"><div><p class="cover-label">{{ attempt.quiz.course.title }} · Quiz result</p><h1>{{ attempt.quiz.title }}</h1>
+<p>{{ attempt.enrollment.student.username }} · {{ attempt.submitted_at|date:"j M Y, H:i T" }}</p></div></header>
+<section class="card score-panel"><div class="score-summary"><div class="score-number">{{ attempt.percent }}%</div><h2>{{ attempt.correct_count }} of {{ attempt.question_count }} correct</h2></div>
+<p>Best on this quiz: {{ best }}/{{ attempt.question_count }}</p>
+<ol class="review-list">{% for answer in answers %}<li><strong>{{ answer.question.prompt }}</strong>
+<p>Submitted answer: {{ answer.selected_choice.text }}</p>
+{% if answer.selected_choice.is_correct %}<span class="status published">Correct</span>{% else %}<p>Correct answer: <strong>{{ answer.correct_text }}</strong></p>{% endif %}</li>{% endfor %}</ol>
+{% if request.user.pk == attempt.enrollment.student_id and attempt.quiz.course.status == "published" %}<a class="primary" href="{% url 'assessments:take' attempt.quiz_id %}">Retake quiz</a>{% endif %}
+</section><section class="card lesson-preview"><h2>Previous attempts</h2>
+{% for item in previous %}<p><a href="{% url 'assessments:result' item.pk %}">{{ item.submitted_at|date:"j M Y, H:i" }} · {{ item.percent }}%</a></p>{% empty %}<p>This was the first attempt.</p>{% endfor %}</section></div>{% endblock %}

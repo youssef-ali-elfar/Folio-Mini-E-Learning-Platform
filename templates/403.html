@@ -1,0 +1,9 @@
+{% extends "base.html" %}
+{% block title %}Access denied{% endblock %}
+{% block content %}
+<section class="card notice">
+    <h1>Access denied</h1>
+    <p>Your account does not have access to this page.</p>
+    <a href="{% url 'accounts:dashboard' %}">Go to your dashboard</a>
+</section>
+{% endblock %}

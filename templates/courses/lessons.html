@@ -1,0 +1,44 @@
+{% extends "base.html" %}
+{% block title %}Manage {{ course.title }}{% endblock %}
+{% block content %}
+<a class="back" href="{% url 'courses:dashboard' %}">Back to dashboard</a>
+<header class="page-head">
+    <div><p class="section-label">{{ course.get_category_display }} · Course management</p><h1>{{ course.title }}</h1></div>
+    <span class="status {{ course.status }}">{{ course.get_status_display }}</span>
+</header>
+<div class="workspace-grid">
+<section class="card"><div class="card-top"><h2>Lessons</h2><a class="primary" href="{% url 'courses:lesson_create' course.pk %}">Add lesson</a></div>
+{% if lessons %}
+    <form method="post" action="{% url 'courses:reorder' course.pk %}">{% csrf_token %}
+        {% if lessons|length > 1 %}<p class="order-hint">Give each lesson a different position, then save the order.</p>{% endif %}
+        <ol class="lesson-list">
+        {% for lesson in lessons %}
+            <li>
+                <input type="hidden" name="lesson_id" value="{{ lesson.pk }}">
+                <label class="visually-hidden" for="rank-{{ lesson.pk }}">Position for {{ lesson.title }}</label>
+                <input id="rank-{{ lesson.pk }}" class="rank" type="number" name="position" value="{{ forloop.counter }}" min="1" max="{{ lessons|length }}" required{% if lessons|length == 1 %} readonly{% endif %}>
+                <div><strong>{{ lesson.title }}</strong><div class="toolbar">
+                    <a href="{% url 'courses:lesson_edit' course.pk lesson.pk %}">Edit<span class="visually-hidden"> {{ lesson.title }}</span></a>
+                    {% if lesson.has_completions %}<span>Completion history retained</span>{% elif course.status == "draft" or lessons|length > 1 %}<a href="{% url 'courses:lesson_delete' course.pk lesson.pk %}">Delete<span class="visually-hidden"> {{ lesson.title }}</span></a>{% endif %}
+                </div></div>
+            </li>
+        {% endfor %}
+        </ol>
+        {% if lessons|length > 1 %}<button class="nav-button" type="submit">Save order</button>{% endif %}
+    </form>
+{% else %}<p class="empty-state">Add the first lesson to prepare this course for publication.</p>{% endif %}
+</section>
+<section class="card settings-panel"><h2>Course settings</h2>
+    <a href="{% url 'assessments:manage' course.pk %}">Manage quizzes</a>
+    <a href="{% url 'courses:edit' course.pk %}">Edit course details</a>
+    <a href="{% url 'courses:preview' course.pk %}">Preview course and lessons</a>
+    {% if course.status == "draft" %}
+        <form method="post" action="{% url 'courses:publish' course.pk %}">{% csrf_token %}<button class="primary" type="submit">Publish course</button></form>
+        {% if course.can_delete %}<a href="{% url 'courses:delete' course.pk %}">Delete draft</a>{% else %}<p>Course retained for its learning records or released quizzes.</p>{% endif %}
+    {% else %}
+        <a href="{% url 'catalog:detail' course.pk %}">View in catalog</a>
+        <form method="post" action="{% url 'courses:withdraw' course.pk %}">{% csrf_token %}<button class="nav-button" type="submit">Withdraw course</button></form>
+    {% endif %}
+</section>
+</div>
+{% endblock %}

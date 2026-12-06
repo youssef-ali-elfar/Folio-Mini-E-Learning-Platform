@@ -1,0 +1,24 @@
+{% extends "base.html" %}
+{% block content %}
+<header class="dashboard-header">
+    <p class="section-label">{{ user.get_role_display }} dashboard</p>
+    <h1>Welcome, {{ user.username }}</h1>
+</header>
+<div class="workspace-grid">
+    <section class="card">
+        <h2>{% block courses_heading %}{% endblock %}</h2>
+        <div class="empty-state">
+            <span class="book-mark" aria-hidden="true"></span>
+            <p>{% block empty_message %}{% endblock %}</p>
+        </div>
+    </section>
+    <section class="card">
+        <h2>Your account</h2>
+        <dl>
+            <dt>Username</dt><dd>{{ user.username }}</dd>
+            <dt>Learning role</dt><dd>{{ user.get_role_display }}</dd>
+            <dt>Joined</dt><dd>{{ user.date_joined|date:"j M Y" }}</dd>
+        </dl>
+    </section>
+</div>
+{% endblock %}

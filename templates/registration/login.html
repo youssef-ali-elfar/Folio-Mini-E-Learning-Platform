@@ -1,0 +1,13 @@
+{% extends "accounts/auth_base.html" %}
+{% block title %}Log in{% endblock %}
+{% block form_content %}
+<h1>Welcome back</h1>
+<p class="intro">Log in to your account.</p>
+<form method="post" class="fields">
+    {% csrf_token %}
+    {{ form.as_div }}
+    {% if next %}<input type="hidden" name="next" value="{{ next }}">{% endif %}
+    <button class="primary" type="submit">Log in</button>
+</form>
+<p class="form-note">New here? <a href="{% url 'accounts:register' %}">Create an account</a></p>
+{% endblock %}

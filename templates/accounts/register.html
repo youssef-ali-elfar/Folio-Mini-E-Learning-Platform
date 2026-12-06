@@ -1,0 +1,9 @@
+{% extends "accounts/auth_base.html" %}
+{% block title %}Create an account{% endblock %}
+{% block form_content %}<h1>Create an account</h1><p class="intro">Choose how you’ll use Folio.</p>
+<form method="post" class="fields">{% csrf_token %}{{ form.non_field_errors }}
+<fieldset class="role-field"><legend>Account type</legend>{{ form.role.errors }}
+<div class="role-options">{% for option in form.role %}<label>{{ option.tag }}<span><strong>{{ option.choice_label }}</strong><small>{% if option.data.value == 'student' %}Take courses{% else %}Teach courses{% endif %}</small></span></label>{% endfor %}</div></fieldset>
+{% for field in form %}{% if field.name != 'role' %}<div>{{ field.as_field_group }}</div>{% endif %}{% endfor %}
+<button class="primary" type="submit">Create account {% include "components/icon.html" with name="arrow" %}</button>
+</form><p class="form-note">Already registered? <a href="{% url 'accounts:login' %}">Log in</a></p>{% endblock %}

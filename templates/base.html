@@ -1,0 +1,16 @@
+{% load static %}<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>{% block title %}Workspace{% endblock %} · Folio | Mini E-Learning</title>
+<link rel="icon" type="image/svg+xml" href="{% static 'art/folio.svg' %}">
+<link rel="stylesheet" href="{% static 'css/site.css' %}"></head>
+<body class="{% if user.is_authenticated %}workspace{% else %}public{% endif %}">
+<a class="skip-link" href="#main">Skip to content</a>
+{% if user.is_authenticated %}
+<aside class="sidebar">{% include "components/brand.html" %}<p class="nav-heading">{{ user.get_role_display }} workspace</p>{% include "components/workspace_links.html" %}</aside>
+<header class="mobile-bar">{% include "components/brand.html" %}<details><summary>{% include "components/icon.html" with name="menu" %} Menu</summary><div class="mobile-panel">{% include "components/workspace_links.html" %}</div></details></header>
+{% else %}{% include "components/public_nav.html" %}{% endif %}
+<main id="main" class="shell" tabindex="-1">
+{% for message in messages %}<p class="feedback {{ message.tags }}" role="status">{{ message }}</p>{% endfor %}
+{% block content %}{% endblock %}</main>
+{% if not user.is_authenticated %}{% include "components/footer.html" %}{% endif %}
+</body></html>

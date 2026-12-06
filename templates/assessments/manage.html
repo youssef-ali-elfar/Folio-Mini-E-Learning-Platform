@@ -1,0 +1,12 @@
+{% extends "base.html" %}
+{% block title %}Manage quizzes · {{ course.title }}{% endblock %}
+{% block content %}
+<a class="back" href="{% url 'courses:lessons' course.pk %}">Back to course management</a>
+<header class="page-head"><div><p class="section-label">{{ course.title }}</p><h1>Quizzes</h1></div>
+<a class="primary" href="{% url 'assessments:create' course.pk %}">Create quiz</a></header>
+<div class="course-grid">{% for quiz in quizzes %}
+<article class="course-card"><div>{% include "assessments/status.html" %}</div>
+<h2><a href="{% url 'assessments:builder' quiz.pk %}">{{ quiz.title }}</a></h2>
+<div class="course-actions"><a href="{% url 'assessments:preview' quiz.pk %}">Preview</a><a href="{% url 'assessments:gradebook' quiz.pk %}">Gradebook</a></div></article>
+{% empty %}<p class="empty-state full-width">Create the first quiz for this course.</p>{% endfor %}</div>
+{% endblock %}

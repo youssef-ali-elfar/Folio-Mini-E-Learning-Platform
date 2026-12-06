@@ -1,0 +1,4 @@
+{% extends "base.html" %}{% block title %}Quizzes and gradebooks{% endblock %}
+{% block content %}<header class="page-head"><div><p class="section-label">Instructor workspace</p><h1>Quizzes &amp; gradebooks</h1></div></header>
+<div class="gradebooks">{% for course in page %}<section class="card"><div class="section-head"><h2>{{ course.title }}</h2><a href="{% url 'assessments:manage' course.pk %}">Manage quizzes</a></div>
+<ul class="link-list">{% for quiz in course.quizzes.all %}<li><a href="{% url 'assessments:gradebook' quiz.pk %}">{{ quiz.title }}</a>{% include "assessments/status.html" %}</li>{% empty %}<li>No quizzes in this course yet.</li>{% endfor %}</ul></section>{% empty %}<p class="empty-state">Create a course to start authoring quizzes.</p>{% endfor %}</div>{% include "assessments/pagination.html" %}{% endblock %}

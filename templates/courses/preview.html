@@ -1,0 +1,15 @@
+{% extends "base.html" %}
+{% block title %}Preview · {{ course.title }}{% endblock %}
+{% block content %}
+<div class="editor">
+    <a class="back" href="{% url 'courses:lessons' course.pk %}">Back to course management</a>
+    <header class="catalog-cover"><div><p class="cover-label">Instructor preview · {{ course.get_status_display }}</p><h1>{{ course.title }}</h1></div></header>
+    <section class="card"><h2>About this course</h2><div class="prose">{{ course.summary|linebreaks }}</div></section>
+    {% for lesson in course.lessons.all %}
+    <article class="card lesson-preview"><p class="section-label">Lesson {{ forloop.counter }}</p><h2>{{ lesson.title }}</h2>
+        <div class="prose">{{ lesson.body|linebreaks }}</div>
+        {% if lesson.video_url %}<a href="{{ lesson.video_url }}" rel="noreferrer">Open lesson video</a>{% endif %}
+    </article>
+    {% empty %}<p class="empty-state">Your lesson preview will appear here once you add a lesson.</p>{% endfor %}
+</div>
+{% endblock %}

@@ -1,0 +1,10 @@
+{% extends "base.html" %}
+{% block title %}Gradebook · {{ quiz.title }}{% endblock %}
+{% block content %}<a class="back" href="{% url 'assessments:manage' quiz.course_id %}">Back to quizzes</a>
+<header class="page-head"><div><p class="section-label">{{ quiz.course.title }} · Gradebook</p><h1>{{ quiz.title }}</h1></div>{% include "assessments/status.html" %}</header>
+<section class="card"><h2>Student results</h2>{% if page %}
+<div class="roster-scroll" tabindex="0" role="region" aria-label="Quiz results"><table class="roster-table"><thead><tr><th>Student</th><th>Attempts</th><th>Best score</th><th>History</th></tr></thead>
+<tbody>{% for entry in page %}<tr><th scope="row">{{ entry.student.username }}</th><td>{{ entry.times }}</td>
+<td>{% if entry.times %}{{ entry.best }}/{{ denominator }}{% else %}Not attempted{% endif %}</td>
+<td>{% if entry.times %}<a href="{% url 'assessments:history' quiz.pk entry.pk %}">View attempts</a>{% else %}—{% endif %}</td></tr>{% endfor %}</tbody></table></div>
+{% else %}<p class="empty-state">Students appear here when they enroll in this course.</p>{% endif %}{% include "assessments/pagination.html" %}</section>{% endblock %}

@@ -1,0 +1,16 @@
+{% with ns=request.resolver_match.namespace route=request.resolver_match.url_name %}
+<nav aria-label="Workspace navigation" class="side-links">
+<a href="{% url 'accounts:dashboard' %}"{% if route == 'dashboard' %} aria-current="page"{% endif %}>{% include "components/icon.html" with name="grid" %} Dashboard</a>
+{% if user.role == 'instructor' %}
+<a href="{% url 'courses:dashboard' %}#my-courses"{% if ns == 'courses' and route != 'dashboard' and route != 'create' and route != 'gradebooks' %} aria-current="location"{% endif %}>{% include "components/icon.html" with name="library" %} Teaching courses</a>
+<a href="{% url 'courses:create' %}"{% if ns == 'courses' and route == 'create' %} aria-current="page"{% endif %}>{% include "components/icon.html" with name="plus" %} Create course</a>
+<a href="{% url 'courses:gradebooks' %}"{% if route == 'gradebooks' or ns == 'assessments' %} aria-current="location"{% endif %}>{% include "components/icon.html" with name="chart" %} Quizzes &amp; gradebooks</a>
+{% else %}
+<a href="{% url 'learning:dashboard' %}#my-courses"{% if ns == 'learning' and route != 'dashboard' %} aria-current="location"{% endif %}>{% include "components/icon.html" with name="book" %} My courses</a>
+<a href="{% url 'learning:dashboard' %}#my-quizzes"{% if ns == 'assessments' %} aria-current="location"{% endif %}>{% include "components/icon.html" with name="chart" %} Quizzes &amp; results</a>
+{% endif %}
+<a href="{% url 'catalog:index' %}"{% if ns == 'catalog' %} aria-current="location"{% endif %}>{% include "components/icon.html" with name="layers" %} Browse courses</a>
+{% if user.is_staff %}<a href="{% url 'admin:index' %}">{% include "components/icon.html" with name="user" %} Administration</a>{% endif %}
+</nav>{% endwith %}
+<div class="side-account"><span class="avatar" aria-hidden="true">{{ user.username|slice:":1"|upper }}</span><div><strong>{{ user.username }}</strong><small>{{ user.get_role_display }}</small></div></div>
+<form class="sign-out" method="post" action="{% url 'accounts:logout' %}">{% csrf_token %}<button>{% include "components/icon.html" with name="logout" %} Log out</button></form>

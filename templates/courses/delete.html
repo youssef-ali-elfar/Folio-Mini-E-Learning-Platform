@@ -1,0 +1,12 @@
+{% extends "base.html" %}
+{% block title %}Confirm deletion{% endblock %}
+{% block content %}
+<div class="editor"><section class="card notice">
+    <h1>Delete {% if is_lesson %}lesson{% else %}draft course{% endif %}?</h1>
+    <p>This permanently removes <strong>{{ item.title }}</strong>{% if not is_lesson %} and its lessons{% endif %}.</p>
+    <form method="post" class="toolbar">{% csrf_token %}
+        <button type="submit" class="danger">Confirm deletion</button>
+        <a href="{% url 'courses:lessons' course.pk %}">Cancel</a>
+    </form>
+</section></div>
+{% endblock %}

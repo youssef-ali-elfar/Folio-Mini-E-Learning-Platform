@@ -1,0 +1,4 @@
+{% extends "base.html" %}{% load static %}
+{% block content %}<div class="auth-layout"><aside class="cover">
+<img src="{% static 'art/study.svg' %}" width="480" height="330" alt=""><div><h2>Your learning library</h2><p>Keep your lessons, progress and quiz results together in your workspace.</p></div>
+</aside><section class="form-panel">{% block form_content %}{% endblock %}</section></div>{% endblock %}

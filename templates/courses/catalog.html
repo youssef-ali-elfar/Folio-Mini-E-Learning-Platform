@@ -1,0 +1,35 @@
+{% extends "base.html" %}
+{% block title %}Course catalog{% endblock %}
+{% block content %}
+<header class="catalog-cover">
+    <div><h1>Course catalog</h1><p>Explore courses by subject and read their syllabuses.</p></div>
+    <span class="catalog-symbol" aria-hidden="true">{% include "components/icon.html" with name="library" %}</span>
+</header>
+<form method="get" class="filters">
+    <div><label for="search">Search courses</label><input id="search" type="search" name="q" value="{{ q }}" placeholder="Course title or keyword"></div>
+    <div><label for="category">Category</label>
+        <select id="category" name="category"><option value="">All categories</option>
+        {% for value, label in categories %}<option value="{{ value }}"{% if value == category %} selected{% endif %}>{{ label }}</option>{% endfor %}
+        </select>
+    </div>
+    <button class="primary" type="submit">Search</button>
+    {% if q or category %}<a href="{% url 'catalog:index' %}">Clear filters</a>{% endif %}
+</form>
+<p class="result-count">{{ page.paginator.count }} course{{ page.paginator.count|pluralize }}</p>
+<div class="course-grid">
+{% for course in page %}
+    {% include "components/course_card.html" %}
+{% empty %}
+    <div class="card full-width"><h2>{% if q or category %}No matching courses{% else %}No published courses yet{% endif %}</h2>
+        {% if q or category %}<p>Try another keyword or clear the filters.</p>{% endif %}
+    </div>
+{% endfor %}
+</div>
+{% if page.has_other_pages %}
+<nav class="pagination" aria-label="Catalog pages">
+    {% if page.has_previous %}<a href="{% querystring page=page.previous_page_number %}">Previous</a>{% endif %}
+    <span>Page {{ page.number }} of {{ page.paginator.num_pages }}</span>
+    {% if page.has_next %}<a href="{% querystring page=page.next_page_number %}">Next</a>{% endif %}
+</nav>
+{% endif %}
+{% endblock %}
