@@ -1,6 +1,6 @@
 # Mini E-Learning
 
-University Hard Project No. 29 · Five-person team · 15 marks
+
 
 Mini E-Learning is a server-rendered Django LMS for students and instructors. Students and instructors can register, sign in and use role-specific dashboards. Instructors can manage courses and ordered lessons, preview private content, and publish a syllabus. Visitors can browse, search and filter the public catalog. Students can enroll for free, read lessons, mark them complete and resume from their dashboard. Instructors can review enrollment and progress on each course roster. Instructors can release multiple quizzes per course. Students can review their selections, submit, inspect results and retake each quiz. Gradebooks report each learner's best score separately for each quiz. Django Admin supports accounts, content and learning history.
 
